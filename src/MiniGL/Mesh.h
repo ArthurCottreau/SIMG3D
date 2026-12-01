@@ -11,6 +11,7 @@
 #include <glm/gtx/hash.hpp>
 #include "GPU/Buffer.h"
 #include "GPU/VAO.h"
+#include "GPU/Texture.h"
 
 #include "VectorUtils.h"
 
@@ -29,15 +30,15 @@ public:
         glm::vec2 texcoord {};
     };
 
-    struct Texture {
-        unsigned int id;
+    struct TextureInfo {
+        unsigned int id = -1;
         tinyobj::material_t tex;
     };
 
     struct ShapeData {
         std::vector<VertexData> m_verticesData;
         std::vector<uint32_t> m_indices;
-        Texture texture_data;
+        TextureInfo texture_data;   // plus de gpu_texture ici
     };
 
     struct BufferData
@@ -70,16 +71,17 @@ private:
      these data change, kind of what unity API has.
      */
 
-    /**
-     * We store an array of vertex data, and an array of indices, since most 3D objects come in indexed form
-     */
-    std::vector<ShapeData> shape_data;
+
 
     /** \brief Buffers that will store vertices and indices data */
     std::vector<BufferData> buffer_data;
     std::vector<gpu::Vao> vao_data;
-    #pragma endregion Members
 public:
+     /**
+     * We store an array of vertex data, and an array of indices, since most 3D objects come in indexed form
+     */
+    std::vector<ShapeData> shape_data;
+    #pragma endregion Members
     /**
      * Construct a mesh from an obj file.
      * @param filename path to the obj file
@@ -98,6 +100,6 @@ public:
      */
     void SetupGPU();
 
-    void Draw() const;
+    void Draw(const std::map<int, mgl::gpu::Texture*>& textures) const;
 };
 } // mgl

@@ -18,7 +18,14 @@ protected:
         s.Create();
 
         // meshes to draw
-        m_meshes.push_back(std::move(mgl::Mesh("resources/models/backpack.obj")));
+        m_meshes.push_back(std::move(mgl::Mesh("resources/models/exterior.obj")));
+
+        for (const auto& shape : m_meshes.back().shape_data)
+        {
+            const auto& mat = shape.texture_data;
+            if (mat.id >= 0 && !mat.tex.diffuse_texname.empty())
+                textures.emplace(mat.id, m_textureCache.Get("resources/models/" + mat.tex.diffuse_texname));
+        }
         
         mgl::gpu::GLUtils::ClearColor({.2f, .2f, .2f, 1.f});
         mgl::gpu::GLUtils::SetDepthTesting(true);
@@ -38,7 +45,7 @@ protected:
         s.UniformData("viewMatrix", m_camera->View());
         s.UniformData("projectionMatrix", m_camera->Projection());
         for(const auto& mesh : m_meshes)
-            mesh.Draw();
+            mesh.Draw(textures);
 
         m_gpuDeltaTime.End();
     }

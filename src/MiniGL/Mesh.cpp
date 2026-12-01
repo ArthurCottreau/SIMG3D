@@ -11,9 +11,7 @@
 #include <cstring>
 
 namespace mgl
-{
-    std::vector<std::unique_ptr<mgl::gpu::Texture>> t;
-    
+{    
     Mesh::Mesh(const char *filename)
     {
         tinyobj::ObjReaderConfig reader_config;
@@ -43,7 +41,7 @@ namespace mgl
         // Loop over shapes
         for (size_t s = 0; s < shapes.size(); s++)
         {
-            shape_data.push_back({std::vector<VertexData>(),std::vector<uint32_t>(),Texture()});
+            shape_data.push_back({std::vector<VertexData>(),std::vector<uint32_t>(),TextureInfo()});
 
             // Loop over faces(polygon)
             size_t index_offset = 0;
@@ -98,9 +96,8 @@ namespace mgl
                 int id = shapes[s].mesh.material_ids[face];
                 if (got_mat == 0)
                 {
-                    Texture text {id, materials[id]};
+                    TextureInfo text {id, materials[id]};
                     shape_data[s].texture_data = text;
-
                     got_mat = 1;
                 }
             }
@@ -117,11 +114,13 @@ namespace mgl
         SetupGPU();
     }
 
-    void Mesh::Draw() const
+    void Mesh::Draw(const std::map<int, mgl::gpu::Texture*>& textures) const
     {
         for (size_t s = 0; s < shape_data.size(); s++)
         {
-            t[s]->Bind(0);
+            auto it = textures.find(shape_data[s].texture_data.id);
+            if (it != textures.end())
+                it->second->Bind(0);
 
             vao_data[s].Bind();
             glDrawElements(GL_TRIANGLES, shape_data[s].m_indices.size(), gpu::GLUtils::GetDataType(gpu::GLUtils::DataType::UnsignedInt), nullptr);
@@ -131,22 +130,15 @@ namespace mgl
 
     void Mesh::SetupGPU()
     {
-        std::string path = "resources/models/";
-        
         for (size_t s = 0; s < shape_data.size(); s++)
         {
-            vao_data.push_back({gpu::Vao ()});
-            buffer_data.push_back({gpu::Buffer::BufferType::Vertex, gpu::Buffer::BufferType::Index});
+            vao_data.push_back({ gpu::Vao() });
+            buffer_data.push_back({ gpu::Buffer::BufferType::Vertex, gpu::Buffer::BufferType::Index });
 
-            std::string text_file = shape_data[s].texture_data.tex.diffuse_texname;
-            std::string full_path = path + text_file;
-
-            t.push_back(std::make_unique<mgl::gpu::Texture>(mgl::gpu::Texture::TextureTarget::Target2D, full_path.c_str(), true));
-            
             vao_data[s].Bind();
             buffer_data[s].m_buffer.Bind();
             buffer_data[s].m_buffer.Write(sizeof(VertexData) * shape_data[s].m_verticesData.size(), shape_data[s].m_verticesData.data(), gpu::Buffer::BufferUsage::StaticDraw);
-            
+
             buffer_data[s].m_indexBuffer.Bind();
             buffer_data[s].m_indexBuffer.Write(sizeof(uint32_t) * shape_data[s].m_indices.size(), shape_data[s].m_indices.data(), gpu::Buffer::BufferUsage::StaticDraw);
 

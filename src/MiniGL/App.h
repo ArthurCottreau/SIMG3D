@@ -9,6 +9,7 @@
 #include "Camera.h"
 #include "GPU/Shader.h"
 #include "Mesh.h"
+#include "TextureCache.h"
 #include "GPU/Framebuffer.h"
 #include "GPU/Timer.h"
 #include "GPU/Texture.h"
@@ -25,7 +26,9 @@ namespace mgl
         #pragma region Members
         Window m_window;
 
+        TextureCache m_textureCache;
         std::vector<Mesh> m_meshes;
+        std::map<int, mgl::gpu::Texture*> textures; 
         std::unique_ptr<Camera> m_camera {nullptr};
 
         gpu::Timer<std::chrono::seconds> m_deltaTimer;
