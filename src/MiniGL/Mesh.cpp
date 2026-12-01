@@ -41,7 +41,7 @@ namespace mgl
         // Loop over shapes
         for (size_t s = 0; s < shapes.size(); s++)
         {
-            shape_data.push_back({std::vector<VertexData>(),std::vector<uint32_t>(),TextureInfo()});
+            shape_data.push_back({ shapes[s].name,  std::vector<VertexData>(),  std::vector<uint32_t>(), TextureInfo() });
 
             // Loop over faces(polygon)
             size_t index_offset = 0;

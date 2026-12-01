@@ -36,6 +36,7 @@ public:
     };
 
     struct ShapeData {
+        std::string name;
         std::vector<VertexData> m_verticesData;
         std::vector<uint32_t> m_indices;
         TextureInfo texture_data;   // plus de gpu_texture ici

@@ -1,4 +1,6 @@
 bin/
+.vs/
+out/
 /src/MiniGLConfig.h
 
 # CMake-specific

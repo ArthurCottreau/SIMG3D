@@ -19,9 +19,11 @@ protected:
 
         // meshes to draw
         m_meshes.push_back(std::move(mgl::Mesh("resources/models/exterior.obj")));
+        //m_meshes.push_back(std::move(mgl::Mesh("resources/models/backpack.obj"))); // C'est un arbre
 
         for (const auto& shape : m_meshes.back().shape_data)
         {
+            std::cout << shape.name << " | " << shape.texture_data.id << " : " << shape.texture_data.tex.name << std::endl;
             const auto& mat = shape.texture_data;
             if (mat.id >= 0 && !mat.tex.diffuse_texname.empty())
                 textures.emplace(mat.id, m_textureCache.Get("resources/models/" + mat.tex.diffuse_texname));
