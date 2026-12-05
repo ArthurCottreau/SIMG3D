@@ -18,7 +18,7 @@ protected:
         s.Create();
 
         // meshes to draw
-        m_meshes.push_back(std::move(mgl::Mesh("resources/models/backpack.obj")));
+        m_meshes.push_back(std::move(mgl::Mesh("resources/models/exterior.obj")));
         
         mgl::gpu::GLUtils::ClearColor({.2f, .2f, .2f, 1.f});
         mgl::gpu::GLUtils::SetDepthTesting(true);

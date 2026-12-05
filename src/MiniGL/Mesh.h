@@ -11,6 +11,7 @@
 #include <glm/gtx/hash.hpp>
 #include "GPU/Buffer.h"
 #include "GPU/VAO.h"
+#include "GPU/Texture.h"
 
 #include "VectorUtils.h"
 
@@ -29,15 +30,12 @@ public:
         glm::vec2 texcoord {};
     };
 
-    struct Texture {
-        unsigned int id;
-        tinyobj::material_t tex;
-    };
+
 
     struct ShapeData {
         std::vector<VertexData> m_verticesData;
         std::vector<uint32_t> m_indices;
-        Texture texture_data;
+        std::vector <std::string> tex_paths;
     };
 
     struct BufferData
@@ -84,7 +82,7 @@ public:
      * Construct a mesh from an obj file.
      * @param filename path to the obj file
      */
-    Mesh(const char* filename);
+    Mesh(const char* filename, std::map<std::string, gpu::Texture>& textures);
 
     /**
      * Construct a mesh from an array of vertices and indices. Allows to create meshes by hand, without reading an obj

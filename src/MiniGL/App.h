@@ -26,6 +26,7 @@ namespace mgl
         Window m_window;
 
         std::vector<Mesh> m_meshes;
+        std::map <std::string, std::shared_ptr<gpu::Texture>> textures;
         std::unique_ptr<Camera> m_camera {nullptr};
 
         gpu::Timer<std::chrono::seconds> m_deltaTimer;

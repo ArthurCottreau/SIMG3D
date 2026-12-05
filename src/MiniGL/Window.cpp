@@ -33,6 +33,9 @@ namespace mgl
         glfwSetFramebufferSizeCallback(m_window, Window::framebuffer_size_callback);
         glfwSetCursorPosCallback(m_window, Window::mouse_callback);
 
+        //disable vsync
+        glfwSwapInterval(0);
+
         glfwSetWindowUserPointer(m_window, this);
     }
 
