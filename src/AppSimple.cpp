@@ -38,7 +38,8 @@ protected:
         s.UniformData("viewMatrix", m_camera->View());
         s.UniformData("projectionMatrix", m_camera->Projection());
         for(const auto& mesh : m_meshes)
-            mesh.Draw();
+            if (mesh.GetBounds().isOnFrustum(m_cameraFrustum))
+                mesh.Draw();
 
         m_gpuDeltaTime.End();
     }

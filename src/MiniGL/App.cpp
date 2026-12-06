@@ -50,6 +50,7 @@ namespace mgl
         glm::vec3 inputDir = m_window.GatherInput();
         m_camera->ProcessMouseMovement(m_window.GetMousePosOffset());
         m_camera->UpdatePosition(inputDir, m_deltaTime);
+        m_cameraFrustum = Frustum::createFrustumFromCamera(*m_camera);
 
         // update dt
         m_deltaTimer.Reset();

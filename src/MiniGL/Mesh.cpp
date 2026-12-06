@@ -87,6 +87,11 @@ namespace mgl
                         shape_data[s].m_verticesData.push_back(vertex);
                     }
                     shape_data[s].m_indices.push_back(uniqueVertices[key]);
+
+                    glm::vec3 mn(FLT_MAX), mx(-FLT_MAX);
+                    mn = glm::min(mn, vertex.pos);
+                    mx = glm::max(mx, vertex.pos);
+                    m_bounds = AABB(mn, mx);
                 }
                 index_offset += faceVertices;
                 
