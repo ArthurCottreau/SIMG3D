@@ -5,13 +5,11 @@
 #include <iostream>
 #include <set>
 #include "Mesh.h"
-
-#include <memory>
 #include <cstring>
 
 namespace mgl
 {
-    Mesh::Mesh(const char* filename, std::map<std::string, gpu::Texture>& textures )
+    Mesh::Mesh(const char* filename, std::map <std::string, std::shared_ptr<gpu::Texture>>& textures)
     {
         tinyobj::ObjReaderConfig reader_config;
 
@@ -90,14 +88,20 @@ namespace mgl
                 }
                 index_offset += faceVertices;
                 
+                // if shape already has a texture
+                if (!shape_data[s].tex_paths.empty()) continue;
+
                 // per-face material
                 int id = shapes[s].mesh.material_ids[face];
                 std::string path = "resources/models/" + materials[id].diffuse_texname;
+                shape_data[s].tex_paths = path;
+                
+                // if texture is already loaded
+                auto it = textures.find(path);
+                if (it != textures.end()) continue;
 
-                shape_data[s].tex_paths.push_back(path);
-
-                gpu::Texture new_texture = std::make_unique<mgl::gpu::Texture>(mgl::gpu::Texture::TextureTarget::Target2D, path.c_str(), true);
-                textures.emplace(path, new_texture)
+                std::shared_ptr<gpu::Texture> new_texture = std::make_unique<gpu::Texture>(gpu::Texture::TextureTarget::Target2D, path.c_str(), true);
+                textures.emplace(path, new_texture);
             }
         }
 
@@ -111,10 +115,14 @@ namespace mgl
         SetupGPU();
     }
 
-    void Mesh::Draw() const
+    void Mesh::Draw(std::map <std::string, std::shared_ptr<gpu::Texture>>& textures) const
     {
         for (size_t s = 0; s < shape_data.size(); s++)
         {
+            auto it = textures.find(shape_data[s].tex_paths);
+            if (it != textures.end())
+                it->second->Bind(0);
+
             vao_data[s].Bind();
             glDrawElements(GL_TRIANGLES, shape_data[s].m_indices.size(), gpu::GLUtils::GetDataType(gpu::GLUtils::DataType::UnsignedInt), nullptr);
             vao_data[s].Unbind();
@@ -127,9 +135,8 @@ namespace mgl
         
         for (size_t s = 0; s < shape_data.size(); s++)
         {
-            vao_data.push_back({gpu::Vao ()});
-            buffer_data.push_back({gpu::Buffer::BufferType::Vertex, gpu::Buffer::BufferType::Index});
-
+            vao_data.push_back({ gpu::Vao() });
+            buffer_data.push_back({ gpu::Buffer::BufferType::Vertex, gpu::Buffer::BufferType::Index });
             
             vao_data[s].Bind();
             buffer_data[s].m_buffer.Bind();

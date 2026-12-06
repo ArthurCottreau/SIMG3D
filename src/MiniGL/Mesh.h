@@ -12,7 +12,7 @@
 #include "GPU/Buffer.h"
 #include "GPU/VAO.h"
 #include "GPU/Texture.h"
-
+#include "memory"
 #include "VectorUtils.h"
 
 namespace mgl
@@ -35,7 +35,7 @@ public:
     struct ShapeData {
         std::vector<VertexData> m_verticesData;
         std::vector<uint32_t> m_indices;
-        std::vector <std::string> tex_paths;
+        std::string tex_paths;
     };
 
     struct BufferData
@@ -82,7 +82,7 @@ public:
      * Construct a mesh from an obj file.
      * @param filename path to the obj file
      */
-    Mesh(const char* filename, std::map<std::string, gpu::Texture>& textures);
+    Mesh(const char* filename, std::map <std::string, std::shared_ptr<gpu::Texture>>& textures);
 
     /**
      * Construct a mesh from an array of vertices and indices. Allows to create meshes by hand, without reading an obj
@@ -96,6 +96,6 @@ public:
      */
     void SetupGPU();
 
-    void Draw() const;
+    void Draw(std::map <std::string, std::shared_ptr<gpu::Texture>>& textures) const;
 };
 } // mgl
