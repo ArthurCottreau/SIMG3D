@@ -14,7 +14,6 @@
 #include "GPU/Texture.h"
 #include "memory"
 #include "VectorUtils.h"
-#include "Frustum.h"
 
 namespace mgl
 {
@@ -77,7 +76,6 @@ private:
     /** \brief Buffers that will store vertices and indices data */
     std::vector<BufferData> buffer_data;
     std::vector<gpu::Vao> vao_data;
-    AABB m_bounds;
     #pragma endregion Members
 public:
     /**
@@ -98,7 +96,6 @@ public:
      */
     void SetupGPU();
 
-    const AABB& GetBounds() const { return m_bounds; }
     void Draw(std::map <std::string, std::shared_ptr<gpu::Texture>>& textures) const;
 };
 } // mgl

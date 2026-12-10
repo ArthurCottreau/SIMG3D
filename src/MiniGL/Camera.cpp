@@ -6,7 +6,6 @@
 
 namespace mgl
 {
-
     Camera::Camera(const glm::vec3 &pos, float aspectRatio, float fov, float znear, float zfar)
         : m_position(pos)
         , m_aspectRatio(aspectRatio)
@@ -18,7 +17,7 @@ namespace mgl
     {
         UpdateRotation();
         UpdateView();
-        UpdateProjection();       
+        UpdateProjection();
     }
 
     void Camera::UpdateView()
@@ -29,10 +28,9 @@ namespace mgl
 
     void Camera::UpdateProjection()
     {
-        //transform to clip space
         m_proj = glm::perspective(m_fov, m_aspectRatio, m_znear, m_zfar);
         m_updateProj = false;
-    }   
+    }
 
     const glm::mat4 &Camera::Projection()
     {
