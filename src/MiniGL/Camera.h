@@ -23,6 +23,7 @@ public:
         Up,
         Down
     };
+
 private:
     glm::vec3 m_position;
     glm::vec3 m_forward;
@@ -49,6 +50,7 @@ private:
     void UpdateProjection();
 
     void UpdateRotation();
+
 public:
     Camera(const glm::vec3& pos, float aspectRatio, float fov, float znear, float zfar);
 
@@ -57,5 +59,17 @@ public:
 
     void ProcessMouseMovement(const glm::vec2& offset);
     void UpdatePosition(glm::vec3 dir, float dt);
+
+    
+    const glm::vec3& GetPosition()  const { return m_position;  }
+    const glm::vec3& GetForward()   const { return m_forward;   }
+    const glm::vec3& GetUp()        const { return m_up;        }
+    const glm::vec3& GetRight()     const { return m_right;     }
+
+    const float& GetFOV()           const { return m_fov;        }
+    const float& GetAspect()        const { return m_aspectRatio;}
+    const float& GetNear()          const { return m_znear;      }
+    const float& GetFar()           const { return m_zfar;       }
+
 };
 }
