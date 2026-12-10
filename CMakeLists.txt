@@ -10,6 +10,9 @@ set(CMAKE_CXX_EXTENSIONS ON)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake/")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
 
+# Compilation flags
+set(CFLAGS -O3 -flto)
+
 # Using windows.h will expand "max" and "min" keywords into macros, making std::min/max unusable
 if(WIN32)
     add_definitions(-DNOMINMAX)
@@ -23,8 +26,8 @@ file(GLOB_RECURSE SOURCES
         ${CMAKE_SOURCE_DIR}/src/*.cpp
 )
 
-add_executable(MiniGL ${SOURCES}  "src/MiniGL/Frustum.h" "src/MiniGL/Frustum.cpp")
-
+add_executable(MiniGL ${SOURCES})
+target_compile_options(MiniGL PRIVATE ${CFLAGS})
 configure_file(MiniGLConfig.h.in ${CMAKE_SOURCE_DIR}/src/MiniGLConfig.h)
 target_include_directories(MiniGL PUBLIC "${PROJECT_BINARY_DIR}")
 
@@ -44,14 +47,14 @@ if (OPENMP_FOUND)
     set (CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} ${OpenMP_EXE_LINKER_FLAGS}")
 endif()
 
-add_library(GLAD thirdparty/glad.c  "src/MiniGL/Frustum.h" "src/MiniGL/Frustum.cpp")
+add_library(GLAD thirdparty/glad.c)
 
-add_library(TINYOBJ thirdparty/tinyobjloader.cpp  "src/MiniGL/Frustum.h" "src/MiniGL/Frustum.cpp")
+add_library(TINYOBJ thirdparty/tinyobjloader.cpp)
 
-add_library(STB_IMAGE thirdparty/stb_image.cpp  "src/MiniGL/Frustum.h" "src/MiniGL/Frustum.cpp")
+add_library(STB_IMAGE thirdparty/stb_image.cpp)
 
 file(GLOB_RECURSE IMGUI_SOURCES includes/imgui/*.cpp)
-add_library(IMGUI ${IMGUI_SOURCES}  "src/MiniGL/Frustum.h" "src/MiniGL/Frustum.cpp")
+add_library(IMGUI ${IMGUI_SOURCES})
 
 set(LIBS ${GLFW3_LIBRARY} ${OPENGL_LIBRARY} glm::glm GLAD ${CMAKE_DL_LIBS} STB_IMAGE TINYOBJ IMGUI)
 

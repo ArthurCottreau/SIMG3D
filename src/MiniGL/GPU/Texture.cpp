@@ -30,6 +30,7 @@ namespace mgl::gpu
         // flip the image since OpenGL has reverse y compared to images
         //stbi_set_flip_vertically_on_load(true);
         int           width, height, numChannels;
+        stbi_set_flip_vertically_on_load(true);
         unsigned char*data = stbi_load(path, &width, &height, &numChannels, 0);
         if(data == nullptr)
         {
