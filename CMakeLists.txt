@@ -10,6 +10,9 @@ set(CMAKE_CXX_EXTENSIONS ON)
 set(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} "${CMAKE_SOURCE_DIR}/cmake/")
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
 
+# Compilation flags
+set(CFLAGS -O3 -flto)
+
 # Using windows.h will expand "max" and "min" keywords into macros, making std::min/max unusable
 if(WIN32)
     add_definitions(-DNOMINMAX)
@@ -24,7 +27,7 @@ file(GLOB_RECURSE SOURCES
 )
 
 add_executable(MiniGL ${SOURCES})
-
+target_compile_options(MiniGL PRIVATE ${CFLAGS})
 configure_file(MiniGLConfig.h.in ${CMAKE_SOURCE_DIR}/src/MiniGLConfig.h)
 target_include_directories(MiniGL PUBLIC "${PROJECT_BINARY_DIR}")
 

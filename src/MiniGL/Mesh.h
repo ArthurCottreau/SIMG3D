@@ -11,7 +11,8 @@
 #include <glm/gtx/hash.hpp>
 #include "GPU/Buffer.h"
 #include "GPU/VAO.h"
-
+#include "GPU/Texture.h"
+#include "memory"
 #include "VectorUtils.h"
 
 namespace mgl
@@ -25,14 +26,21 @@ public:
      */
     struct VertexData
     {
-        glm::vec3 pos {};
-        glm::vec3 normal {};
+        glm::vec3 pos, normal {};
         glm::vec2 texcoord {};
     };
 
-    struct Texture {
-        unsigned int id;
-        tinyobj::material_t tex;
+
+
+    struct ShapeData {
+        std::vector<VertexData> m_verticesData;
+        std::vector<uint32_t> m_indices;
+        std::string tex_paths;
+    };
+
+    struct BufferData
+    {
+        gpu::Buffer m_buffer, m_indexBuffer;
     };
 
     struct VertexKey {
@@ -63,37 +71,31 @@ private:
     /**
      * We store an array of vertex data, and an array of indices, since most 3D objects come in indexed form
      */
-    std::vector<VertexData> m_verticesData;
-    std::vector<uint32_t> m_indices;
-    std::vector<Texture> texture_data;
+    std::vector<ShapeData> shape_data;
 
     /** \brief Buffers that will store vertices and indices data */
-    gpu::Buffer m_buffer, m_indexBuffer;
-    gpu::Vao m_vao;
+    std::vector<BufferData> buffer_data;
+    std::vector<gpu::Vao> vao_data;
     #pragma endregion Members
 public:
     /**
      * Construct a mesh from an obj file.
      * @param filename path to the obj file
      */
-    Mesh(const char* filename);
+    Mesh(const char* filename, std::map <std::string, std::shared_ptr<gpu::Texture>>& textures);
 
     /**
      * Construct a mesh from an array of vertices and indices. Allows to create meshes by hand, without reading an obj
      * @param vertices array of vertices
      * @param indices array of indices
      */
-    Mesh(std::vector<VertexData>& vertices, std::vector<uint32_t>& indices, std::vector<Texture>& textures);
+    Mesh(std::vector<ShapeData>& shape_data);
 
     /**
      * Sets up our buffer datas, their VAO and sends them to the GPU
      */
     void SetupGPU();
 
-    void Draw() const;
-
-    #pragma region Static helpers
-    static Mesh GeneratePlane(float halfSize);
-    #pragma endregion Static helpers
+    void Draw(std::map <std::string, std::shared_ptr<gpu::Texture>>& textures) const;
 };
 } // mgl

@@ -1,4 +1,6 @@
-bin/
+.vs/
+bin/*
+!bin/shaders
 /src/MiniGLConfig.h
 
 # CMake-specific
@@ -11,3 +13,4 @@ Makefile
 *.cmake
 _deps/
 *.a
+out/
