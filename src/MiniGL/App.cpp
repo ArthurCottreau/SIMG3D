@@ -43,7 +43,7 @@ namespace mgl
 
     }
 
-    Frustum createFrustumFromCamera(const Camera& cam)
+    Frustum App::createFrustumFromCamera(const Camera& cam)
     {
         Frustum     frustum_faces;
         glm::vec3 pos = cam.GetPosition();

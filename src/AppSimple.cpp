@@ -10,7 +10,8 @@ protected:
     {
         // initialize what needs to be rendered here
         // camera
-        m_camera = std::make_unique<mgl::Camera>(glm::vec3(-15, 20, 0), m_window.AspectRatio(), 70.f, .01f, 1000.f);
+        m_camera = std::make_unique<mgl::Camera>(glm::vec3(-15, 20, 0), m_window.AspectRatio(), 70.f, .01f, 50.f);
+        m_cameraFrustum = createFrustumFromCamera(*m_camera);
 
         // simple shader
         s.AddShaderFromFile(mgl::gpu::Shader::ShaderSource(mgl::gpu::Shader::Vertex, "shaders/default.vert"));
@@ -39,9 +40,7 @@ protected:
         s.UniformData("viewMatrix", m_camera->View());
         s.UniformData("projectionMatrix", m_camera->Projection());
         for (const auto& mesh : m_meshes)
-            //draw line here
-            /*std::cout << m_cameraFrustum.farFace.normal << std::endl;*/
-            if (!mesh.GetBounds().isOnFrustum(m_cameraFrustum))
+            if (mesh.GetBounds().isOnFrustum(m_cameraFrustum))
                 mesh.Draw(textures);
 
         m_gpuDeltaTime.End();
@@ -50,6 +49,7 @@ protected:
 private:
     mgl::gpu::Shader s;
     std::unique_ptr<mgl::gpu::Texture> t;
+
 };
 
 

@@ -51,6 +51,8 @@ namespace mgl
          */
         virtual void Init() = 0;
 
+        Frustum createFrustumFromCamera(const Camera& cam);
+
         /**
          * \brief Dear ImGui boilerplate
          */

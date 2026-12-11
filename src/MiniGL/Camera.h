@@ -35,7 +35,7 @@ private:
     float m_zfar;
     float m_pitch {0};
     float m_yaw {0};
-    float m_speed {5.f};
+    float m_speed {8.f};
     float m_viewSpeed {.1f};
 
     glm::mat4 m_view;
