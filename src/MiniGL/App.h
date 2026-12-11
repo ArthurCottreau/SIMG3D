@@ -7,6 +7,7 @@
 #include <memory>
 #include "Window.h"
 #include "Camera.h"
+#include "Frustum.h"
 #include "GPU/Shader.h"
 #include "Mesh.h"
 #include "GPU/Framebuffer.h"
@@ -28,6 +29,7 @@ namespace mgl
         std::vector<Mesh> m_meshes;
         std::map <std::string, std::shared_ptr<gpu::Texture>> textures;
         std::unique_ptr<Camera> m_camera {nullptr};
+        Frustum m_cameraFrustum;
 
         gpu::Timer<std::chrono::seconds> m_deltaTimer;
         gpu::GPUTimer m_gpuDeltaTime;
@@ -48,6 +50,8 @@ namespace mgl
          * \brief Initializes the application
          */
         virtual void Init() = 0;
+
+        Frustum createFrustumFromCamera(const Camera& cam);
 
         /**
          * \brief Dear ImGui boilerplate
